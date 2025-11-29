@@ -71,6 +71,23 @@
             options.mountpoint = "legacy";
             mountpoint = "/var/lib";
           };
+          "nixos/var/lib/postgresql" = {
+            type = "zfs_fs";
+            options = {
+              mountpoint = "legacy";
+              recordsize = "16k";
+              primarycache = "metadata";
+            };
+            mountpoint = "/var/lib/postgresql";
+          };
+          "nixos/var/lib/immich" = {
+            type = "zfs_fs";
+            options = {
+              mountpoint = "legacy";
+              recordsize = "1M";
+            };
+            mountpoint = "/var/lib/immich";
+          };
           "nixos/config" = {
             type = "zfs_fs";
             options.mountpoint = "legacy";
@@ -80,6 +97,11 @@
             type = "zfs_fs";
             options.mountpoint = "legacy";
             mountpoint = "/nix";
+          };
+          "nixos/persist" = {
+            type = "zfs_fs";
+            options.mountpoint = "legacy";
+            mountpoint = "/persist";
           };
         };
       };
