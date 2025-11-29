@@ -146,6 +146,20 @@
             ./hosts/schenkerpad/configuration.nix
           ];
         };
+        "kopernikus" = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+
+          specialArgs = inputs;
+          modules = [
+            home-manager.nixosModules.home-manager
+            ./hosts/common
+            ./hosts/nixos
+            ./hosts/nixos/kopernikus/configuration.nix
+            # ./services/nginx.nix
+            # ./services/immich-sonnenhof-zieger-de.nix
+            inputs.agenix.nixosModules.default
+          ];
+        };
       };
       darwinConfigurations = {
         "macbook" = nix-darwin.lib.darwinSystem {
