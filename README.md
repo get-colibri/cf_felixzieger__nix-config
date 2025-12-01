@@ -85,3 +85,4 @@ restic-uptime-kuma restore latest --target /
 - Get rid of ../../ imports. Have a look at https://github.com/NotAShelf/nyx/ and https://github.com/yomaq/nix-config/
 - git mirror; systemd+git, gitea or https://github.com/charmbracelet/soft-serve
 - Move ghost to mysql to get rid of date error https://ghost.org/docs/reinstall
+- move secrets to private repo like https://github.com/notthebee/nix-config/blob/5910cb5980c49eba636c2dd832e480bd98241766/flake.nix
