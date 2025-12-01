@@ -60,11 +60,11 @@
         "DISABLE_TELEMETRY": "1"
     },
     "mcpServers": {
-        "playwright": {
+        "chrome-devtools": {
             "type": "stdio",
             "command": "pnpx",
             "args": [
-                "@playwright/mcp@latest"
+                "chrome-devtools-mcp@latest"
             ],
             "env": {}
         },
