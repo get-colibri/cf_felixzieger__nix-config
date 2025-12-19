@@ -10,9 +10,6 @@ let
   twentyDbDataDir = "${twentyDataDir}/db-data";
   twentyServerLocalDataDir = "${twentyDataDir}/server-local-data";
 
-  pgUser = "twenty";
-  pgDatabaseName = "twenty";
-
   networkName = "twenty-bridge";
 
 in

@@ -125,6 +125,7 @@
             ./services/docker.nix
             ./services/blog-felixzieger-de.nix
             ./services/app-getdocsy-com.nix
+            ./services/twenty-getdocsy-com.nix
             ./services/plausible-sonnenhof-zieger-de
             ./services/bitwarden-sonnenhof-zieger-de.nix
             ./services/paperless-sonnenhof-zieger-de.nix
