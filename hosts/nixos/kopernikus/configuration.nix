@@ -60,6 +60,8 @@
     ];
   };
 
+  fileSystems."/persist".neededForBoot = true;
+
   time.timeZone = "Europe/Berlin";
 
   # Tmux with distinctive color scheme

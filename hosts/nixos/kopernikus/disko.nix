@@ -102,6 +102,7 @@
             type = "zfs_fs";
             options.mountpoint = "legacy";
             mountpoint = "/persist";
+            neededForBoot = true;
           };
         };
       };
