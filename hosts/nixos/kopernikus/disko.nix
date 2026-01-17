@@ -3,7 +3,7 @@
     disk = {
       main = {
         type = "disk";
-        device = "/dev/disk/by-id/nvme-XXXXXXXXXXXXXXXXXXX";
+        device = "/dev/disk/by-id/nvme-Samsung_SSD_990_EVO_Plus_4TB_S7U9NU0Y9136989A";
         content = {
           type = "gpt";
           partitions = {
