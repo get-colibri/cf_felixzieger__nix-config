@@ -45,8 +45,6 @@
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
-    impermanence.url = "github:nix-community/impermanence";
-
     # Setup see https://github.com/zhaofengli/nix-homebrew
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     homebrew-core = {
@@ -70,7 +68,6 @@
       nix-homebrew,
       nix-index-database,
       disko,
-      impermanence,
       ...
     }:
     {
@@ -161,7 +158,6 @@
           modules = [
             home-manager.nixosModules.home-manager
             disko.nixosModules.disko
-            impermanence.nixosModules.impermanence
             ./hosts/common
             ./hosts/nixos
             ./hosts/nixos/kopernikus/configuration.nix
