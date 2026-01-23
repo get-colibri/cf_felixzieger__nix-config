@@ -138,6 +138,8 @@ in
           extraPackages = [
             pkgs.ueberzugpp
             pkgs.imagemagick
+            pkgs.ripgrep
+            pkgs.pngpaste
           ];
           plugins = [
             pkgs.vimPlugins.friendly-snippets
@@ -176,12 +178,26 @@ in
                 require("image").setup({})
               '';
             }
-
             {
               plugin = pkgs.vimPlugins.nvim-colorizer-lua;
               type = "lua";
               config = ''
                 require("colorizer").setup()
+              '';
+            }
+            {
+              plugin = pkgs.vimPlugins.obsidian-nvim;
+              type = "lua";
+              config = ''
+                require('obsidian').setup({
+                  workspaces = {
+                    {
+                      name = "personal",
+                      path = "~/Documents/obsidian-vault",
+                    },
+                  },
+                  disable_frontmatter = true,
+                })
               '';
             }
           ];
