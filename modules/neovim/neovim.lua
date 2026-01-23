@@ -15,7 +15,7 @@ opt.smarttab = true
 opt.scrolloff = 6
 opt.mouse = 'a'
 opt.mousescroll = 'ver:3,hor:0'
-opt.wrap = false
+opt.wrap = true
 opt.ignorecase = true
 opt.smartcase = true
 opt.autoread = true
@@ -25,10 +25,10 @@ vim.g.mapleader = ' '
 local map = vim.keymap.set
 
 -- Disable arrow keys outside of insert to encourage hjkl usage
-map({'n', 'v', 'o'}, '<Up>', '<Nop>')
-map({'n', 'v', 'o'}, '<Down>', '<Nop>')
-map({'n', 'v', 'o'}, '<Left>', '<Nop>')
-map({'n', 'v', 'o'}, '<Right>', '<Nop>')
+map({ 'n', 'v', 'o' }, '<Up>', '<Nop>')
+map({ 'n', 'v', 'o' }, '<Down>', '<Nop>')
+map({ 'n', 'v', 'o' }, '<Left>', '<Nop>')
+map({ 'n', 'v', 'o' }, '<Right>', '<Nop>')
 
 -- Window navigation
 map('n', '<leader>h', '<C-w>h', { desc = 'Focus left window' })
