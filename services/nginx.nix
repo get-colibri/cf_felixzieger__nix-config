@@ -21,7 +21,6 @@
     services = {
       nginx = {
         enable = true;
-        package = pkgs.nginxQuic; # HTTP/3 support
 
         recommendedGzipSettings = true;
         recommendedOptimisation = true;

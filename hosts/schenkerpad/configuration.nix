@@ -53,16 +53,16 @@
       enable = true;
       excludePackages = [ pkgs.xterm ];
 
-      # Enable the GNOME Desktop Environment.
-      displayManager.gdm.enable = true;
-      desktopManager.gnome.enable = true;
-
       # Configure keymap in X11
       xkb = {
         layout = "de";
         variant = "";
       };
     };
+
+    # Enable the GNOME Desktop Environment.
+    displayManager.gdm.enable = true;
+    desktopManager.gnome.enable = true;
 
     # Enable CUPS to print documents.
     printing.enable = false;
@@ -114,7 +114,7 @@
   ];
   nix.optimise.automatic = true;
 
-  hardware.pulseaudio.enable = false;
+  services.pulseaudio.enable = false;
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
@@ -128,7 +128,7 @@
     ];
     shell = pkgs.zsh;
     packages = with pkgs; [
-      bitwarden
+      bitwarden-desktop
       spotify
       nextcloud-client
     ];

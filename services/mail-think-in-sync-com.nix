@@ -11,6 +11,7 @@
     enable = true;
     fqdn = "mail.think-in-sync.com";
     domains = [ "think-in-sync.com" ];
+    stateVersion = 2505;
 
     # A list of all login accounts. To create the password hashes, use
     # nix-shell -p mkpasswd --run 'mkpasswd -sm bcrypt'

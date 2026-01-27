@@ -12,10 +12,18 @@ _: {
 
     git = {
       enable = true;
-      userName = "Felix Zieger";
-      userEmail = "67903933+felixzieger@users.noreply.github.com";
-      extraConfig.pull.rebase = true;
-      delta.enable = true;
+      settings = {
+        user = {
+          name = "Felix Zieger";
+          email = "67903933+felixzieger@users.noreply.github.com";
+        };
+        pull.rebase = true;
+      };
+    };
+
+    delta = {
+      enable = true;
+      enableGitIntegration = true;
     };
   };
 }
