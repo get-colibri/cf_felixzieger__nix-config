@@ -243,17 +243,11 @@ in
     pkgs.rectangle
     pkgs.monitorcontrol
     pkgs.spotify
-    # pkgs.gimp # toolbar doesn't show as of 2025-09-18
-    # pkgs.localsend
 
-    # Python development environment
     pkgs.gh
     pkgs.vale
 
     unstable.pnpm
-
-    # pkgs.jujutsu
-    # pkgs.jjui
 
     pkgs.nodejs
 
