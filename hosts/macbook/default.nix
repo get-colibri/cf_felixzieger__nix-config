@@ -290,6 +290,8 @@ in
       "nextcloud"
       # "zen-browser" # fails to update via brew as of 2025-06-13
       "gimp"
+
+      # handy.computer for TTS
     ];
   };
 }
