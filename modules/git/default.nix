@@ -1,4 +1,6 @@
 _: {
+  xdg.configFile."lazygit/config.yml".force = true;
+
   programs = {
     lazygit = {
       enable = true;
