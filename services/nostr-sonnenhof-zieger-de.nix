@@ -3,19 +3,8 @@
   pkgs,
   nixpkgs-unstable,
   ...
-}@args:
-let
-  unstable = import nixpkgs-unstable {
-    inherit (pkgs) system;
-    config.allowUnfree = true;
-  };
-in
+}:
 {
-  # TODO rm upon channel upgrade
-  imports = [
-    "${args.nixpkgs-unstable}/nixos/modules/services/web-apps/haven.nix"
-  ];
-
   services.nginx.virtualHosts."nostr.sonnenhof-zieger.de" = {
     forceSSL = true;
     enableACME = true;
@@ -27,7 +16,6 @@ in
 
   services.haven = {
     enable = true;
-    package = unstable.haven;
     blastrRelays = [
       "nostr.felixzieger.de"
     ];
