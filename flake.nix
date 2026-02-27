@@ -32,10 +32,10 @@
 
     mac-app-util = {
       url = "github:hraban/mac-app-util"; # https://discourse.nixos.org/t/mac-applications-installed-by-nix-are-not-loaded-by-spotlight/14129/16
-      inputs = {
-        nixpkgs.follows = "nixpkgs-darwin";
-        cl-nix-lite.url = "github:r4v3n6101/cl-nix-lite/url-fix";
-      };
+      # Don't pin cl-nix-lite — let mac-app-util choose its own version.
+      # Pinning caused SBCL build failures on x86_64 macOS Sequoia.
+      # https://github.com/hraban/mac-app-util/issues/20
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
     nix-index-database.url = "github:nix-community/nix-index-database";
