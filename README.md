@@ -21,7 +21,6 @@ Log into the machine and run:
 If SSH access has been established write new config in this repo and run:
 
 - `nixos-rebuild --target-host felix@address-of-new-host> switch`
-
 ## Switch to new config
 
 Config files for nixos are in `/etc/nixos`.
@@ -30,10 +29,10 @@ Switch to config via `sudo nixos-rebuild switch`.
 Config files for mac os are in `~/.nixpkgs`.
 Switch to config via `darwin-rebuild switch --flake ~/.nixpkgs `.
 
-
 ## Update inputs
 
 Update versions in flake.lock via
+
 
 ```
 nix flake update
@@ -41,9 +40,10 @@ nix flake update
 
 ## Debug a service
 
-Use journalctrl to insepct logs. 
+Use journalctrl to insepct logs.
 
 For example, to check uptime-kuma related logs run
+
 
 ```
 journalctl -u uptime-kuma.service -e
@@ -53,10 +53,11 @@ Useful flags are `-e` for directly show the latest logs or `--follow` for showin
 
 # Backups
 
-The flake uses restic to create backups on b2. I followed https://www.arthurkoziel.com/restic-backups-b2-nixos/ and https://francis.begyn.be/blog/nixos-restic-backups for setup.
+The flake uses restic to create backups on b2. I followed [https://www.arthurkoziel.com/restic-backups-b2-nixos/](https://www.arthurkoziel.com/restic-backups-b2-nixos/) and [https://francis.begyn.be/blog/nixos-restic-backups](https://francis.begyn.be/blog/nixos-restic-backups) for setup.
 
-The [restic service](https://mynixos.com/nixpkgs/options/services.restic) creates wrapper scripts for each job. 
+The [restic service](https://mynixos.com/nixpkgs/options/services.restic) creates wrapper scripts for each job.
 The script is name `restic-$job`. It will automatically load the environment variables, repository name and password from the service definition.
+
 
 ```
 # Start the service manually to trigger a new backup run
@@ -68,21 +69,21 @@ journalctl -u restic-$job.service
 
 For example, to restore the uptime-kuma backup run:
 
+
 ```
 restic-uptime-kuma restore latest --target /
 ```
 
 # Home Assistant
 
-- For Emfit integration I used https://github.com/jxlarrea/ha-emfitqs by copying it to data dir manually.
-- Voice control in German is pretty bad https://community.home-assistant.io/t/whisper-is-really-bad-at-understanding-german-what-can-i-do-about-that/599167/3
-
+- For Emfit integration I used [https://github.com/jxlarrea/ha-emfitqs](https://github.com/jxlarrea/ha-emfitqs) by copying it to data dir manually.
+- Voice control in German is pretty bad [https://community.home-assistant.io/t/whisper-is-really-bad-at-understanding-german-what-can-i-do-about-that/599167/3](https://community.home-assistant.io/t/whisper-is-really-bad-at-understanding-german-what-can-i-do-about-that/599167/3)
 # Up next
 
-- Impermanence https://lantian.pub/en/article/modify-computer/nixos-impermanence.lantian/
+- Impermanence [https://lantian.pub/en/article/modify-computer/nixos-impermanence.lantian/](https://lantian.pub/en/article/modify-computer/nixos-impermanence.lantian/)
 - Nextcloud backup to Schwalbe
-- SSO via https://pocket-id.org/
-- Get rid of ../../ imports. Have a look at https://github.com/NotAShelf/nyx/ and https://github.com/yomaq/nix-config/
-- git mirror; systemd+git, gitea or https://github.com/charmbracelet/soft-serve
-- Move ghost to mysql to get rid of date error https://ghost.org/docs/reinstall
-- move secrets to private repo like https://github.com/notthebee/nix-config/blob/5910cb5980c49eba636c2dd832e480bd98241766/flake.nix
+- SSO via [https://pocket-id.org/](https://pocket-id.org/)
+- Get rid of ../../ imports. Have a look at [https://github.com/NotAShelf/nyx/](https://github.com/NotAShelf/nyx/) and [https://github.com/yomaq/nix-config/](https://github.com/yomaq/nix-config/)
+- git mirror; systemd+git, gitea or [https://github.com/charmbracelet/soft-serve](https://github.com/charmbracelet/soft-serve)
+- Move ghost to mysql to get rid of date error [https://ghost.org/docs/reinstall](https://ghost.org/docs/reinstall)
+- move secrets to private repo like [https://github.com/notthebee/nix-config/blob/5910cb5980c49eba636c2dd832e480bd98241766/flake.nix](https://github.com/notthebee/nix-config/blob/5910cb5980c49eba636c2dd832e480bd98241766/flake.nix)
